@@ -1,0 +1,131 @@
+/*
+ * Trek Fieldbook — gear list
+ * ---------------------------------------------------------------
+ * bag:   'day'     → Daypack (offload) / Within reach (carry)
+ *        'wear'    → worn or in hand; shown inside the daypack group
+ *        'camp'    → Offloaded bag (offload) / Rucksack (carry)
+ *        'hotel'   → Left at Yuksom hotel
+ *        'confirm' → Confirm with Bikat before buying
+ * test:  'fit' shows a "Fit-tested" tick, 'test' shows "Tested",
+ *        null hides it (consumables, documents).
+ * only:  limit an item to certain bag decisions.
+ * byBag: override name/note for a bag decision.
+ * url / womenUrl / menUrl: Decathlon links. The fit decision picks
+ *        womenUrl or menUrl when present, otherwise url.
+ * Prices are deliberately not stored: they change.
+ * Keep ids stable: backups and the v1 migration use them.
+ */
+window.TF_GEAR = [
+  { id: 'daypack', cat: 'Bags', name: 'Daypack (approx. 20–25 L)', qty: '1', bag: 'day', test: 'fit',
+    note: 'Must hold water, insulation, rain protection, snacks and personal essentials.',
+    byBag: {
+      offload: { note: 'Must hold water, insulation, rain protection, snacks and personal essentials. It’s everything you have between camps.' },
+      carry: { name: 'Summit daypack (small, packable)', qty: '1', note: 'For the Day 7 excursion, when your rucksack stays at Thansing. A light 15–20 L pack that folds into your rucksack is enough.' }
+    },
+    url: 'https://www.decathlon.in/p/8649476/backpacks/20-l-mountain-hiking-backpack-mh100-black', link: 'Decathlon daypack' },
+  { id: 'mainpack', cat: 'Bags', name: 'Main trekking rucksack and rain cover', qty: '1', bag: 'camp', test: 'fit', only: ['carry', 'undecided'],
+    note: 'For carrying your own kit. If you might offload, ask Bikat what bag format they accept before buying.',
+    url: 'https://www.decathlon.in/c/hiking-backpacks-26142', link: 'Browse hiking backpacks' },
+  { id: 'drybags', cat: 'Bags', name: 'Waterproof dry bags or pack liners', qty: '2–3', bag: 'camp', test: null,
+    note: 'Separate dry clothes from used or damp gear. Keep documents and electronics in their own waterproof pouch.',
+    url: 'https://www.decathlon.in/c/hiking-backpacks-26142', link: 'Browse hiking bags' },
+  { id: 'boots', cat: 'Footwear', name: 'Broken-in high-ankle trekking shoes, deep tread', qty: '1 pair', bag: 'wear', test: 'fit',
+    note: 'Fit with your actual trekking socks. Leave toe room for descents. No new, untested boots on the trek.',
+    url: 'https://www.decathlon.in/p/8826612_migration/women-s-waterproof-leather-trekking-boots-mt100-green', link: 'Decathlon trekking boots' },
+  { id: 'sandals', cat: 'Footwear', name: 'Light camp slippers or sandals', qty: '1 pair', bag: 'camp', test: 'fit',
+    note: 'For camp only. Not a substitute for trekking footwear.',
+    url: 'https://www.decathlon.in/c/hiking-shoes-26140', link: 'Browse outdoor footwear' },
+  { id: 'headtorch', cat: 'Safety', name: 'Headlamp and spare batteries or backup power', qty: '1', bag: 'day', test: 'test',
+    note: 'Everyone carries their own light. Test it with gloves on. Keep it within reach for early starts.',
+    url: 'https://www.decathlon.in/p/8600660/usb-rechargeable-head-torch-hl900-600-lumen-red-grey', link: 'Decathlon head torch' },
+  { id: 'poles', cat: 'Safety', name: 'Trekking poles', qty: '1 pair', bag: 'wear', test: 'test',
+    note: 'Practise adjusting and using them before the trek. Useful for balance and controlled descents.',
+    url: 'https://www.decathlon.in/p/8807204/adult-hiking-poles/adjustable-hiking-trekking-pole-mt100-blue', link: 'Decathlon trekking pole' },
+  { id: 'bottles', cat: 'Safety', name: 'Water bottles', qty: '2 × 1 L', bag: 'day', test: 'test',
+    note: 'Bikat lists two 1 L bottles. Check they fit the side pockets and can be handled with gloves on.',
+    url: 'https://www.decathlon.in/p/8798181/sport-water-bottles-sippers/ecozen-flask-1-2-l-with-quick-opening-cap-for-hiking', link: 'Decathlon 1.2 L flask' },
+  { id: 'sunglasses', cat: 'Safety', name: 'UV-protection sunglasses', qty: '1', bag: 'day', test: 'fit',
+    note: 'For snow glare, consider category 4 lenses (not for driving). Secure them with a retainer.',
+    url: 'https://www.decathlon.in/p/8615925/anti-uv-cat-4-impact-resistant-sunglasses-for-hiking-mh570-blue', link: 'Decathlon category 4 sunglasses' },
+  { id: 'windproof', cat: 'Layers', name: 'Windproof jacket or shell', qty: '1', bag: 'day', test: 'fit',
+    note: 'Essential for exposed, windy camps and trail sections. Down insulation is not windproof; wear a shell over it.',
+    url: 'https://www.decathlon.in/p/8580219/hiking-and-trekking/men-winter-jacket-windproof-mt100-black',
+    womenUrl: 'https://www.decathlon.in/p/8580199/wind-cheaters/women-s-windproof-softshell-jacket-mt500-black', link: 'Decathlon windproof shell' },
+  { id: 'rainjacket', cat: 'Layers', name: 'Waterproof rain jacket', qty: '1', bag: 'day', test: 'fit',
+    note: 'Must be reachable while walking. Some windproof shells aren’t fully waterproof: check the spec and seams.',
+    url: 'https://www.decathlon.in/c/hiking-and-trekking-clothing-26067',
+    womenUrl: 'https://www.decathlon.in/p/8919840_migration/women-s-waterproof-hiking-jacket-mh100-blue', link: 'Decathlon waterproof shell' },
+  { id: 'rainpants', cat: 'Layers', name: 'Waterproof rain trousers', qty: '1', bag: 'day', test: 'fit',
+    note: 'Packable weather protection over trekking trousers. Check the fit over your walking layers.',
+    url: 'https://www.decathlon.in/p/8493053/rain-pants/men-waterproof-hiking-over-trousers-nh500-dark-blue',
+    womenUrl: 'https://www.decathlon.in/p/8408195/women-trekking-pants-and-leggings/women-compact-rain-pant-with-ankle-zip-black-nh100', link: 'Decathlon rain trousers' },
+  { id: 'down', cat: 'Layers', name: 'Insulated down or warm jacket', qty: '1', bag: 'day', test: 'fit',
+    note: 'For stops and cold conditions. Keep it dry and pair it with a windproof or waterproof outer layer.',
+    url: 'https://www.decathlon.in/c/women-puffer-jacket-and-women-down-jacket', link: 'Browse insulated jackets' },
+  { id: 'fleece', cat: 'Layers', name: 'Fleece mid-layer', qty: '1', bag: 'day', test: 'fit',
+    note: 'A breathable warmth layer between base layer and outer shell.',
+    url: 'https://www.decathlon.in/p/8606098/men-fleece-jackets/men-s-mountain-hiking-fleece-mh100-full-zip-black',
+    womenUrl: 'https://www.decathlon.in/p/8947523/women-s-mountain-hiking-fleece-jacket-mh100-full-zip-purple', link: 'Decathlon fleece' },
+  { id: 'thermals', cat: 'Layers', name: 'Thermal base layer (upper and lower)', qty: '1 set', bag: 'camp', test: 'fit',
+    note: 'A dry base layer for camp and cold nights. Change out of a sweaty base layer at camp.',
+    url: 'https://www.decathlon.in/c/men-base-layer-thermals-26098',
+    womenUrl: 'https://www.decathlon.in/p/8759463/women-thermals/women-thermal-for-skiing-bl500-black', link: 'Decathlon thermals' },
+  { id: 'gloves', cat: 'Layers', name: 'Warm waterproof gloves and thin liners', qty: '1 pair each', bag: 'day', test: 'fit',
+    note: 'Liner plus warm outer glove gives flexibility. Test your grip on zips, poles and phone.',
+    url: 'https://www.decathlon.in/p/8562916/winter-gloves-for-skiing-gl100-waterproof-black', link: 'Decathlon warm gloves' },
+  { id: 'capbuff', cat: 'Layers', name: 'Warm cap and neck buff or balaclava', qty: '1 each', bag: 'day', test: 'fit',
+    note: 'Protects ears and neck in exposed wind. Choose one that fits comfortably under a hood.',
+    url: 'https://www.decathlon.in/c/winter-hats-26092', link: 'Browse winter headwear' },
+  { id: 'socks', cat: 'Clothing', name: 'Trekking socks', qty: '4–6 pairs', bag: 'camp', test: 'fit',
+    note: 'Fit-tested with your boots. Change into dry socks at camp. Avoid socks that bunch or press.',
+    url: 'https://www.decathlon.in/p/8738841/adults-warm-high-hiking-socks-2-pairs-sh100-black', link: 'Decathlon warm hiking socks' },
+  { id: 'tops', cat: 'Clothing', name: 'Quick-dry full-sleeve trekking tops', qty: '3–5', bag: 'camp', test: 'fit',
+    note: 'Bikat suggests roughly one full-sleeve top for every two trekking days. Adjust for drying and layering.',
+    url: 'https://www.decathlon.in/c/women-hiking-t-shirts', link: 'Browse hiking tops' },
+  { id: 'pants', cat: 'Clothing', name: 'Quick-dry trekking trousers', qty: '2', bag: 'camp', test: 'fit',
+    note: 'Comfortable to move in and quick to dry. No cotton jeans on the trail.',
+    url: 'https://www.decathlon.in/c/hiking-and-trekking-clothing-26067',
+    womenUrl: 'https://www.decathlon.in/c/women-trekking-pants-and-leggings-26089', link: 'Browse trekking trousers' },
+  { id: 'undergarments', cat: 'Clothing', name: 'Undergarments', qty: '1 per day + spare', bag: 'camp', test: null,
+    note: 'Pack in a dry pouch. Include any personal hygiene supplies you need.',
+    url: 'https://www.decathlon.in/c/women-base-layer-thermals-26097', link: 'Browse base layers' },
+  { id: 'campclothes', cat: 'Camp', name: 'Dry camp clothes and sleepwear', qty: '1 set', bag: 'camp', test: null,
+    note: 'Keep dry and separate from trail clothes. Change soon after reaching camp.', url: '', link: '' },
+  { id: 'toiletries', cat: 'Camp', name: 'Small toiletries kit, towel and toilet paper', qty: '1 kit', bag: 'camp', test: null,
+    note: 'Travel-size items only. Add hand sanitiser and personal hygiene supplies.',
+    url: 'https://www.decathlon.in/c/hygiene-and-care-26095', link: 'Browse hygiene essentials' },
+  { id: 'sun', cat: 'Camp', name: 'Sunscreen SPF 50 and SPF lip balm', qty: '1 each', bag: 'day', test: null,
+    note: 'Use on exposed skin and reapply as directed, including on cloudy days.',
+    url: 'https://www.decathlon.in/c/sunscreen-26094', link: 'Browse sun protection' },
+  { id: 'snacks', cat: 'Camp', name: 'Personal trail snacks', qty: 'Small supply', bag: 'day', test: null,
+    note: 'Dry fruit, nuts or familiar energy snacks. Check any food sensitivities. Snacks don’t replace meals.',
+    url: 'https://www.decathlon.in/c/nutrition-26103', link: 'Browse sports nutrition' },
+  { id: 'utensils', cat: 'Camp', name: 'Plate, spoon, mug and leakproof lunch box', qty: '1 each', bag: 'camp', test: null,
+    note: 'Bikat lists personal utensils and a small leakproof lunch box. Keep them light.',
+    url: 'https://www.decathlon.in/c/camping-cookware-26136', link: 'Browse camping cookware' },
+  { id: 'meds', cat: 'Safety', name: 'Personal medicines and a small blister kit', qty: 'As prescribed', bag: 'day', test: null,
+    note: 'Keep essential medicines with you, never in an offloaded bag. Medication choices and altitude drugs need a clinician’s advice.',
+    url: '', link: '' },
+  { id: 'power', cat: 'Safety', name: 'Phone, power bank and cable', qty: '1 set', bag: 'day', test: 'test',
+    note: 'Assume little or no charging on the trail. Keep devices warm to save battery.',
+    url: 'https://www.decathlon.in/c/portable-chargers-26119', link: 'Browse power banks' },
+  { id: 'id', cat: 'Safety', name: 'ID, permits, documents and emergency contacts', qty: '1 set', bag: 'day', test: null,
+    note: 'Keep original ID and contact details in a waterproof pouch. Confirm the exact document requirements with Bikat.',
+    url: '', link: '' },
+
+  /* Left at the Yuksom hotel */
+  { id: 'posttrek', cat: 'Hotel', name: 'Post-trek clothes', qty: '1 set', bag: 'hotel', test: null,
+    note: 'Clean clothes for the drive back. Confirm hotel storage with Bikat.', url: '', link: '' },
+  { id: 'casualshoes', cat: 'Hotel', name: 'Casual shoes', qty: '1 pair', bag: 'hotel', test: null,
+    note: 'Give your feet a break after the trek.', url: '', link: '' },
+  { id: 'travelbag', cat: 'Hotel', name: 'Extra travel luggage', qty: 'As needed', bag: 'hotel', test: null,
+    note: 'Anything you don’t need on the trail. Label it and keep valuables with you.', url: '', link: '' },
+
+  /* Confirm with Bikat before buying */
+  { id: 'microspikes', cat: 'Confirm', name: 'Microspikes or traction devices', qty: 'Only if required', bag: 'confirm', test: null,
+    note: 'Don’t buy blindly. Ask Bikat what the December batch needs and whether they provide or require them.', url: '', link: '' },
+  { id: 'gaiters', cat: 'Confirm', name: 'Gaiters', qty: 'Only if required', bag: 'confirm', test: null,
+    note: 'Confirm snow depth, trail conditions and Bikat’s guidance first.', url: '', link: '' },
+  { id: 'offloadbag', cat: 'Confirm', name: 'Offloading bag or duffel format', qty: '1 if offloading', bag: 'confirm', test: null, only: ['offload', 'undecided'],
+    note: 'Don’t buy or assume weight limits until Bikat confirms permitted size, weight, handover and campsite access for this batch.', url: '', link: '' }
+];

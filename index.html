@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trek Fieldbook · Goechala</title>
+<meta name="description" content="A private, offline trek companion for preparing for and walking the Goechala trek. Everything stays on your device.">
+<meta name="theme-color" content="#1F4A3F">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fieldbook">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* Apply the saved theme before first paint to avoid a flash. */
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('trek-fieldbook-v2') || '{}');
+      var t = s.theme || 'light';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div class="app" id="app">
+  <header class="topbar" id="topbar"></header>
+  <main id="view" class="view" tabindex="-1"></main>
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <a href="#/today" data-tab="today"><span class="tab-ic" data-icon="sun"></span><span>Today</span></a>
+    <a href="#/plan" data-tab="plan"><span class="tab-ic" data-icon="mountain"></span><span>Plan</span></a>
+    <a href="#/pack" data-tab="pack"><span class="tab-ic" data-icon="backpack"></span><span>Pack</span></a>
+    <a href="#/checkin" data-tab="checkin"><span class="tab-ic" data-icon="pulse"></span><span>Check-in</span></a>
+    <a href="#/more" data-tab="more"><span class="tab-ic" data-icon="dots"></span><span>More</span></a>
+  </nav>
+</div>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-title"></dialog>
+<dialog id="red" class="red-dialog" aria-labelledby="red-title"></dialog>
+<div id="print" class="print-only"></div>
+<noscript><p style="padding:24px">Trek Fieldbook needs JavaScript to run.</p></noscript>
+<script src="data/roles.js"></script>
+<script src="data/trek.js"></script>
+<script src="data/gear.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
